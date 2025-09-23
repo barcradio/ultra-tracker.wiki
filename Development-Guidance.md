@@ -238,9 +238,8 @@ Ensure that the latest version of Python is installed and the python command can
 
 The fix is is to as the message states.  Install Visual Studio Community 2022 or later and the workload specified.  Workloads are the different development tools focused around a specific type of development.  These are selectable in the Visual Studio Installer after main install.  Alternatively, installing this via package managers like Winget is also easy, two examples below.
 
-Winget
+Winget command for installing the components listed in the error above.
 ```bash
-winget install --id=Microsoft.VisualStudio.2022.Professional  -e
 winget install Microsoft.VisualStudio.2022.Community --silent --override "--wait --quiet --add ProductLang En-us --add Microsoft.VisualStudio.Workload.NativeDesktop --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 [Chocolatey](https://chocolatey.org/) is my preference as it is a bit more streamlined, but same idea.
