@@ -226,4 +226,29 @@ Ensure that your network allows the listed domain.
 
 Ensure that the latest version of Python is installed and the python command can run from the command line.
 
+### gyp error about Visual Studio
+  ```bash
+  │ gyp ERR! find VS **************************************************************
+  │ gyp ERR! find VS You need to install the latest version of Visual Studio
+│ gyp ERR! find VS including the "Desktop development with C++" workload.
+│ gyp ERR! find VS For more information consult the documentation at:
+│ gyp ERR! find VS https://github.com/nodejs/node-gyp#on-windows
+│ gyp ERR! find VS **************************************************************
+```
 
+The fix is is to as the message states.  Install Visual Studio Community 2022 or later and the workload specified.  Workloads are the different development tools focused around a specific type of development.  These are selectable in the Visual Studio Installer after main install.  Alternatively, installing this via package managers like Winget is also easy, two examples below.
+
+Winget
+```bash
+winget install --id=Microsoft.VisualStudio.2022.Professional  -e
+winget install Microsoft.VisualStudio.2022.Community --silent --override "--wait --quiet --add ProductLang En-us --add Microsoft.VisualStudio.Workload.NativeDesktop --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+[Chocolatey](https://chocolatey.org/) is my preference as it is a bit more streamlined, but same idea.
+The following commands will install everything needed for C#/.NET and C++ development.  All free tools.
+``` bash
+choco install visualstudio2022community -y
+choco install visualstudio2022-workload-manageddesktop --params "--includeOptional" -y
+choco install visualstudio2022-workload-manageddesktopbuildtools --params "--includeOptional" -y
+choco install visualstudio2022-workload-nativedesktop --params "--includeOptional" -y
+choco install visualstudio2022-workload-vctools--params "--includeOptional" -y
+```
