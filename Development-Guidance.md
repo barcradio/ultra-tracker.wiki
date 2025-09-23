@@ -11,7 +11,7 @@
    iwr https://get.pnpm.io/install.ps1 -useb | iex
    ```
 
-2. Install winget (windows only)
+1. Install winget (windows only)
 
    winget is the Microsoft CLI installer
 
@@ -22,7 +22,13 @@
    Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
    ```
 
-3. Install git
+1. Install nodejs
+
+   ```bash
+   winget install OpenJS.NodeJS
+   ```
+
+1. Install git
 
    This is a third party product, not from the Github website
 
@@ -208,3 +214,16 @@ If the folder structure changes, better-sqlite3 likes to have things rebuilt.
 
 1. Ensure that all code compilation errors are resolved.
 2. Run `pnpm rebuild` before compiling or building
+
+### pnpm commands results in `RequestError: getaddrinfo ENOENT cdn.npmmirror.com`
+
+Ensure that your network allows the listed domain.
+
+### Python Errors when running pnpm commands
+
+`gyp ERR! find Python Python is not set from command line or npm configuration
+│ gyp ERR! find Python Python is not set from environment variable PYTHON`
+
+Ensure that the latest version of Python is installed and the python command can run from the command line.
+
+
