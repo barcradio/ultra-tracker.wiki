@@ -1,4 +1,4 @@
-### Configure development environment
+### Configure a development environment for the first time
 
 1. Install pnpm
 
@@ -98,6 +98,56 @@
     using the launch controls.
 
     [VSCode website](https://code.visualstudio.com/)
+
+### Updating the development environment after long break (Hydration)
+Let's be real, if you're working on this project then you're doing it in your spare time.  Since we typically spool up a new round of development on an annual basis, your local development environment can get stale.  A stale environment can become a problem with npm and package dependency chains and Electron brings with it some deep dependency chains.  "Hydrating" the project is the act of bringing it back in sync with currently available packages.
+
+#### New complications in 2026
+One complication for the 2026 year is the Shai Hulud supply chain attacks on npm.  Securely and carefully updating the development environment is crucial  as any infected package will immediately and deeply compromise the environment upon the install script running.  In theory, every affected package no longer exists on npm.  That's the idea.  However, there are techniques to securely working through the update process.
+
+
+#### This is a condensed sequence of commands to securely hydrate the project for the 2026 development cycle.
+
+1. Reconcile Configuration and Security Overrides
+Manually update your package.json to include the verified, alphabetized overrides block (locking down vite to ^7.3.6 and @babel/core to ^7.26.2), then pull down the production dependencies securely:
+   ```bash
+   # Hydrate and map the production dependency tree using the updated overrides
+   pnpm install
+   ```
+
+2. Remediate the Outdated Browser Database
+Update the target browser definitions snapshot natively to ensure your CSS/JS compiler polyfills match modern standards:
+   ```bash
+   # Re-align and update the caniuse-lite database definitions
+   npx update-browserslist-db@latest
+   ```
+
+3. Manually Extract the Local Platform Binary
+Because global installation hooks were bypassed to isolate supply-chain risks, trigger the native extraction script to silently unpack electron.exe into your workspace folder:
+
+
+   ```bash
+   # Unpack the verified local Electron application binary
+   node .\node_modules\electron\install.js
+   ```
+
+4. Recompile the Native SQLite Driver
+Target your specific database module and re-compile it to ensure its internal C++ bindings match Electron v43's custom internal V8 engine (ABI 148):
+   ```bash
+      # Recompile better-sqlite3 for the internal Electron runtime environment
+      pnpm dlx @electron/rebuild --only better-sqlite3
+   ```
+
+5. Validate and Launch the Application Frame
+With your build frameworks aligned, your security gate verified, and your native modules successfully compiled, launch the production preview server: [1] 
+   ```bash
+       # Start your ultra-tracker application workspace
+       pnpm start
+    ````
+
+
+
+[1] [[https://www.linkedin.com](https://www.linkedin.com/pulse/owasp-top-10-its-implementation-aws-complete-security-manish-kumar-z31hf)](https://www.linkedin.com/pulse/owasp-top-10-its-implementation-aws-complete-security-manish-kumar-z31hf)
 
 ### Recommended VSCode IDE Setup
 
