@@ -135,3 +135,87 @@ Before beginning execution, ensure the testing machine fulfills the following cr
 | **TS 3.2** | Incremental Splitting | Export Utilities | File names auto-increment (e.g., `_04i.csv` to `_05i.csv`); subsequent exports write *only* newly added/modified row indices. | | | | |
 | **TS 4.1a**| RFID Mid-Race Block | Hardware Boundary | Stations designated as mid-course checkpoints keep Zebra FXR90 peripheral initialization tools strictly disabled. | | | | |
 | **TS 4.1b**| RFID Boundary Unlock| Hardware Integration | Configuring station as **Start Line** or **Finish Line** unlocks RFID initialization buttons instantly. | | | | |
+
+
+# Mock Testing Data
+
+Here is the copyable mock testing data formatted specifically to execute the exact scenarios mapped out in your User Testing Script and Pass/Fail Checklist.
+Save each code block below into a raw flat text file using the exact file names provided. These files contain specific edge-case inputs (such as matching IDs for standard flows and unlisted IDs for warning states) to properly trigger the system's data validation logic.
+## 1. eventname-2026-stations.json
+
+* Purpose: Validates TS 1.1 (Cold Start Ingestion) and structural schema mapping.
+* Testing Coverage: Configures the aid station metadata, mileage splits, and strict 24-hour cutoff times.
+
+[
+  {
+    "stationId": "Aid01",
+    "stationName": "Start Line",
+    "mileage": 0.0,
+    "cutoffTime": "06:00",
+    "operatorCallsign": "KE7VFI"
+  },
+  {
+    "stationId": "Aid05",
+    "stationName": "Bridger Trail",
+    "mileage": 26.2,
+    "cutoffTime": "14:30",
+    "operatorCallsign": "KG7EW"
+  },
+  {
+    "stationId": "Aid12",
+    "stationName": "Finish Line",
+    "mileage": 100.0,
+    "cutoffTime": "23:59",
+    "operatorCallsign": "N8MLS"
+  }
+]
+
+------------------------------
+## 2. athletes.csv
+
+* Purpose: Validates master registration checks, roster searching (TS 3.1b), and names matching.
+* Testing Coverage: Contains specific IDs used throughout your time-stamping testing scripts.
+
+BibID,FirstName,LastName,City,StartTime
+104,Alice,Smith,Logan,06:00:00
+215,Bob,Jones,Providence,06:00:00
+318,Charlie,Brown,Hyde Park,06:00:00
+450,Diana,Prince,Smithfield,06:15:00
+
+------------------------------
+## 3. dns.csv
+
+* Purpose: Validates pre-race Did Not Start filtering constraints (TS 1.1).
+* Testing Coverage: Explicitly flags an athlete to verify that the Roster status filters dynamically to DNS.
+
+BibID,Timestamp
+450,06:15:00
+
+------------------------------
+## 4. dnf.csv
+
+* Purpose: Validates upstream progression rules and soft error warning constraints (TS 2.3b).
+* Testing Coverage: Includes a DNF flag for verification against system mileage markers.
+
+BibID,Timestamp
+215,11:24:12
+
+------------------------------
+## 5. continuous-history-ledger.csv
+
+* Purpose: Validates TS 1.2 (Catastrophic Database Restoration from a raw log).
+* Testing Coverage: Contains baseline historical data to check if records are completely restored after a database wipe.
+
+BibID,TimeIn,TimeOut,StatusFlag,Notes
+104,10:15:30,10:22:15,,Feeling strong; clear hydration check
+215,11:10:00,11:24:12,DNF,Withdrew due to knee injury
+
+------------------------------
+## 💡 Execution Tips for Testing:
+
+   1. Load these files in order via the Settings Page: stations.json → athletes.csv → dns.csv → dnf.csv.
+   2. To test TS 2.1 shortcuts, use Bib IDs 104, 215, and 318.
+   3. To test TS 2.3b (Unknown Bib Warning), type 9999 into the input field.
+
+If you are interested, I can provide a template for a Bug/Defect Logging table to track items that receive a "Fail" status during execution. Let me know how you want to proceed!
+
