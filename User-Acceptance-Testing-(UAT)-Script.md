@@ -115,3 +115,23 @@ Before beginning execution, ensure the testing machine fulfills the following cr
 * **Expected Result**:
   * Mid-race aid station positions keep the Zebra FXR90 control buttons completely locked out or disabled.
   * Start/Finish station assignments unlock access instantly, enabling a seamless connection to the background hardware tracking service.
+
+
+# UAT Execution Checklist: Ultra-Tracker
+
+| Test ID | Test Case Name | Feature / Component | Verification Criteria (Pass Condition) | Status (P / F) | Tester Initials | Date Checked | Notes / Defects |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **TS 1.1** | Cold Start Ingestion | File Management | Configuration files (`stations.json`, athletes, DNS, DNF) load with no console errors; values populate perfectly. | | | | |
+| **TS 1.2** | Hard DB Recovery | Developer Tools | Recreate Database completely purges active tables; CSV Recovery option fully restores the exact session history. | | | | |
+| **TS 2.1a**| Fast-Key Log In | Keyboard Shortcuts | Pressing Numpad Minus (`-`) logs an instant timestamp strictly within the **In** column. | | | | |
+| **TS 2.1b**| Fast-Key Log Out | Keyboard Shortcuts | Pressing Numpad Add (`+`) logs an instant timestamp strictly within the **Out** column. | | | | |
+| **TS 2.1c**| Fast-Key Log In/Out | Keyboard Shortcuts | Pressing Numpad Enter logs identical timestamps simultaneously across both **In** and **Out** columns. | | | | |
+| **TS 2.2a**| Missing Anchor Time | Hard Validation | System rejects records saved without an In time; pops up visual warning text: `"Validation Error: Record must have a valid In time."` | | | | |
+| **TS 2.2b**| Chronological Fault | Hard Validation | System rejects records where `TimeIn` > `TimeOut`; outputs: `"Validation Error: Time Out cannot be recorded prior to Time In."` | | | | |
+| **TS 2.3a**| Comma Injection | Data Sanitization | App replaces commas (`,`) inside Note fields with semicolons (`;`) automatically upon losing focus. | | | | |
+| **TS 2.3b**| Unknown Bib Registry | Soft Validation | Unrecognized Bib saves without crashing; highlights row orange and flags the name space as `"WARNING: Unknown Athlete"`. | | | | |
+| **TS 3.1a**| Resolution Scaling | UI Accessibility | Decreasing window width does not cause header filters to freeze up or visually collide with sort options. | | | | |
+| **TS 3.1b**| Grid Controls | Stats Page Grid | Clicking headers cleanly switches sorting between Ascending/Descending; three-dot icon triggers filtering menus. | | | | |
+| **TS 3.2** | Incremental Splitting | Export Utilities | File names auto-increment (e.g., `_04i.csv` to `_05i.csv`); subsequent exports write *only* newly added/modified row indices. | | | | |
+| **TS 4.1a**| RFID Mid-Race Block | Hardware Boundary | Stations designated as mid-course checkpoints keep Zebra FXR90 peripheral initialization tools strictly disabled. | | | | |
+| **TS 4.1b**| RFID Boundary Unlock| Hardware Integration | Configuring station as **Start Line** or **Finish Line** unlocks RFID initialization buttons instantly. | | | | |
