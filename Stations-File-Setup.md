@@ -1,6 +1,4 @@
-# Stations File Setup
-
-This page describes how to prepare the stations configuration file for an event, including the OpenSplitTime metadata block used by the OpenSplitTime Steward Login.
+This page describes how to prepare the stations configuration file for an event, including optional OpenSplitTime metadata.
 
 ## Overview
 
@@ -50,7 +48,7 @@ The file has two top-level sections: `event` and `stations`.
 * In the OpenSplitTime Steward Login UI (Settings page), the environment dropdown lists every configured entry as `"<event name> - <production/staging>"`. It **defaults to `staging` whenever a staging entry is configured**, so operators must intentionally switch to `production` before working a live event.
 * Switching the dropdown from `staging` to `production` shows a confirmation warning ("Live Event") because any times submitted afterward go to the real event. Switching from `production` back to `staging` does not require confirmation.
 * Only populate the `production` block once the real OpenSplitTime event group exists. Leave it out (or leave `staging` as the only configured environment) for events that only need staging/testing.
-* The `id` value is validated against OpenSplitTime automatically the first time an operator successfully signs in for that environment. If the live event group ID differs from what's in the file, the app corrects its stored copy automatically — you do not need to look up the exact ID by hand, but `name` must still match a real event group slug or the lookup will fail.
+* The `id` value is validated against OpenSplitTime automatically the first time an operator successfully signs in for that environment. If the live event group ID differs from what's in the file, the app corrects its stored copy automatically — you do not need to look up the exact ID by hand, but `name` must still match a real event group name or the lookup will fail.
 
 ## `stations` Array
 
