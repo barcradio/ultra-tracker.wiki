@@ -29,11 +29,11 @@ The file has two top-level sections: `event` and `stations`.
 "openSplitTime": {
   "production": {
     "name": "the-example-event-2026",
-    "id": 1344
+    "id": 1498
   },
   "staging": {
     "name": "example-event-test",
-    "id": 167
+    "id": 695
   }
 }
 ```
@@ -82,8 +82,8 @@ The **first** entry in the array is treated as the start line and the **last** e
     "starttime": "06:00:00 Sept 25 2026",
     "endtime": "18:00:00 Sept 26 2026",
     "openSplitTime": {
-      "production": { "name": "the-example-100-2026", "id": 1344 },
-      "staging": { "name": "example-100-test", "id": 167 }
+      "production": { "name": "the-example-100-2026", "id": 1498 },
+      "staging": { "name": "example-100-test", "id": 695 }
     }
   },
   "stations": [
