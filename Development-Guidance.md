@@ -58,31 +58,41 @@ pnpm start
 Implementation logic is divided into specialized environments within the `src/` directory. Avoid using the frontend client for backend tasks to prevent synchronization bugs.
 
 ```text
-├───api             // Server API (RFID reader push)
-├───main            // Backend (Database access, IPC channels, internal libraries)
-│   ├───database      // Only database access
-│   ├───ipc           // IPC to frontend
-│   └───lib
-├───preload         // Middleware bridge
-├───renderer        // Frontend Client (Assets, UI components, hooks, router)
-└───shared          // Global types and common data (Do not use as an IPC bypass)
+├───main // Backend (Database access, IPC channels, internal libraries)
+│ ├───api // Server API (RFID reader push)
+│ ├───database // Only database access
+│ ├───ipc // IPC to frontend
+│ ├───lib
+│ └───services // External integrations (e.g. OpenSplitTime client)
+├───preload // Middleware bridge
+├───renderer // Frontend Client (Assets, UI components, hooks, router)
+└───shared // Global types and common data (Do not use as an IPC bypass)
 ```
 
 The frontend client is divided into Assets, UI components, hooks, and routers.
 
 ```text
-├───renderer        // Frontend Client: Run inside the Chromium window browser process
-│   └───src
-│       ├───assets          // Static media: Global images, icons, fonts, and stylesheets
-│       ├───components      // Shared UI elements: Reusable, dumb components (buttons, inputs)
-│       ├───features        // Domain modules: Self-contained business logic and layout sections
-│       │   ├───Footer      // Bottom navigation bar and app-wide status indicators
-│       │   ├───Header      // Top navigation, window control buttons, and profile menus
-│       │   ├───SettingsHub // Concentrated configuration view for app and database options
-│       │   └───Toasts      // Non-blocking notification popups and system status alerts
-│       ├───hooks           // Custom React hooks: State managers and isolated component logic
-│       ├───lib             // Client utilities: Network clients, formatters, and third-party setups
-│       └───routes          // Application routing: Page definitions and view-switching paths
+├───renderer // Frontend Client: Run inside the Chromium window browser process
+│ └───src
+│ ├───assets // Static media: Global images, icons, fonts, and stylesheets
+│ ├───components // Shared UI elements: Reusable, dumb components (buttons, inputs)
+│ ├───features // Domain modules: Self-contained business logic and layout sections
+│ │ ├───Backdrop // App loading/blocking overlay
+│ │ ├───DataGrid // Shared data grid primitives
+│ │ ├───ExportPage // CSV/export workflows
+│ │ ├───Footer // Bottom navigation bar, connectivity/push status indicators
+│ │ ├───Header // Top navigation, window control buttons, and profile menus
+│ │ ├───HelpPage // In-app help/documentation
+│ │ ├───LogsPage // Normal/verbose log viewers
+│ │ ├───RosterPage // Athlete roster management
+│ │ ├───RunnerEntry // BIB# entry and fast-key timing input
+│ │ ├───SettingsPage // App, database, and OpenSplitTime settings
+│ │ ├───Sidebar // Primary navigation sidebar
+│ │ ├───StationsPage // Station configuration view
+│ │ └───Toasts // Non-blocking notification popups and system status alerts
+│ ├───hooks // Custom React hooks: State managers and isolated component logic
+│ ├───lib // Client utilities: Network clients, formatters, and third-party setups
+│ └───routes // Application routing: Page definitions and view-switching paths
 
 ```
 
