@@ -32,6 +32,11 @@ The file has two top-level sections: `event` and `stations`.
   "staging": {
     "name": "example-event-test",
     "id": 695
+  },
+  "splitNames": {
+    "0-start-line": "Start",
+    "1-example-peak": "Example Peak",
+    "2-finish-line": "Finish"
   }
 }
 ```
@@ -40,6 +45,7 @@ The file has two top-level sections: `event` and `stations`.
 | :--- | :--- | :--- |
 | `production.name` / `staging.name` | string | The OpenSplitTime **event group slug** for that environment (as it appears in the OpenSplitTime URL). This must be exact — it is what the app sends to the OpenSplitTime API to submit and query times. |
 | `production.id` / `staging.id` | number | The numeric OpenSplitTime event group ID for that environment. This is a convenience value only. |
+| `splitNames` | object | Optional. Maps a station's `identifier` to the split name OpenSplitTime expects for that location. Overrides the station's `name` when submitting/querying times for that station only. If a station's identifier has no entry here, the app falls back to using the station's `name` as the split name. |
 
 **Production vs. Staging:**
 
@@ -49,6 +55,7 @@ The file has two top-level sections: `event` and `stations`.
 * Switching the dropdown from `staging` to `production` shows a confirmation warning ("Live Event") because any times submitted afterward go to the real event. Switching from `production` back to `staging` does not require confirmation.
 * Only populate the `production` block once the real OpenSplitTime event group exists. Leave it out (or leave `staging` as the only configured environment) for events that only need staging/testing.
 * The `id` value is validated against OpenSplitTime automatically the first time an operator successfully signs in for that environment. If the live event group ID differs from what's in the file, the app corrects its stored copy automatically — you do not need to look up the exact ID by hand, but `name` must still match a real event group name or the lookup will fail.
+* `splitNames` is useful when OpenSplitTime's configured split labels for an event differ from the station names used elsewhere in the app (different wording, casing, or abbreviations). The active station's resolved split name (override or fallback) is applied automatically whenever the station identity is set, and is what gets sent to OpenSplitTime in raw time submissions — not the station's `identifier` or its raw `name`.
 
 ## `stations` Array
 
@@ -81,7 +88,8 @@ The **first** entry in the array is treated as the start line and the **last** e
     "endtime": "18:00:00 Sept 26 2026",
     "openSplitTime": {
       "production": { "name": "the-example-100-2026", "id": 1498 },
-      "staging": { "name": "example-100-test", "id": 695 }
+      "staging": { "name": "example-100-test", "id": 695 },
+      "splitNames": { "0-start-line": "Start" }
     }
   },
   "stations": [
