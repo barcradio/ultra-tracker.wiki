@@ -64,6 +64,16 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
 *   **FR-7.2**: Automated RFID hardware services **must** restrict execution capabilities strictly to stations configured as the event's designated Start Line or Finish Line.
 *   **FR-7.3**: The integration layer **must** natively interface with **Zebra FXR90** telemetry protocols.
 
+### 3.8 OpenSplitTime Integration
+
+• FR-8.1: The system must allow operators to authenticate against OpenSplitTime using an email/password login, selectable between `staging` and `production` environments.
+• FR-8.2: Saved credentials must be stored using OS-level secure storage (`safeStorage`) rather than plaintext, with only the email and an availability flag exposed to the renderer.
+• FR-8.3: The system must automatically push newly logged timing records (bib number, split name, in/out sub-split, entered time, pacer flag) to the configured OpenSplitTime event group as raw times.
+• FR-8.4: Automatic push must be gated on a valid, non-expired authentication token; unauthenticated or expired sessions must block pushes and surface a clear status to the operator rather than fail silently.
+• FR-8.5: The system must support pausing and resuming the automatic push queue, and allow manual per-record retry for records that failed to push.
+• FR-8.6: Push status (sent, pending, failed, duplicate) must persist in a dedicated database table so status survives app restarts and is cleared when the underlying timing record is deleted or edited.
+• FR-8.7: The interface must display a background connectivity monitor (in the application footer) showing distinct states for general internet connectivity and reachability of the OpenSplitTime host, polled on a fixed interval (~15s) using a short-timeout probe distinct from authenticated request timeouts.
+• FR-8.8: Duplicate raw-time submissions detected by OpenSplitTime must be surfaced to the operator as a distinct status rather than treated as a generic failure.
 ---
 
 ## 4. Non-Functional Requirements
