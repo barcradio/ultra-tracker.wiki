@@ -134,13 +134,13 @@ The **first** entry in the array is treated as the start line and the **last** e
 
 OpenSplitTime is optional. Stations that do not sign in continue to use CSV exports to deliver timing data. The indicator at the left of each timing record shows the active delivery status:
 
-| Integration state | Indicator           | Meaning                                                                 |
-| :---------------- | :------------------ | :---------------------------------------------------------------------- |
-| Not signed in     | Gray hollow circle  | The record has not been exported to CSV.                                |
-| Not signed in     | Green hollow circle | The record was included in a successful incremental or full CSV export. |
-| Signed in         | Yellow solid circle | The record is pending OpenSplitTime upload.                             |
-| Signed in         | Green solid circle  | The record was uploaded to OpenSplitTime.                               |
-| Signed in         | Red solid circle    | The OpenSplitTime upload failed.                                        |
+| Integration state | Indicator | Meaning |
+| :--- | :--- | :--- |
+| Not signed in | <img src="https://raw.githubusercontent.com/barcradio/ultra-tracker/develop/src/renderer/public/img/status/not-exported.svg" alt="Gray hollow circle" width="16"> | The record has not been exported to CSV. |
+| Not signed in | <img src="https://raw.githubusercontent.com/barcradio/ultra-tracker/develop/src/renderer/public/img/status/exported.svg" alt="Green hollow circle" width="16"> | The record was included in a successful incremental or full CSV export. |
+| Signed in | <img src="https://raw.githubusercontent.com/barcradio/ultra-tracker/develop/src/renderer/public/img/status/upload-pending.svg" alt="Yellow solid circle" width="16"> | The record is pending OpenSplitTime upload. |
+| Signed in | <img src="https://raw.githubusercontent.com/barcradio/ultra-tracker/develop/src/renderer/public/img/status/uploaded.svg" alt="Green solid circle" width="16"> | The record was uploaded to OpenSplitTime. |
+| Signed in | <img src="https://raw.githubusercontent.com/barcradio/ultra-tracker/develop/src/renderer/public/img/status/upload-failed.svg" alt="Red solid circle" width="16"> | The OpenSplitTime upload failed. |
 
 When a steward signs in, OpenSplitTime status takes precedence over the CSV export indicator. Signing out returns the display to CSV export status without changing whether the record has been exported.
 
