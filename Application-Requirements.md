@@ -58,6 +58,7 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
 *   **FR-6.1**: **Incremental CSV Export**: The tool **must** generate sequential, auto-incrementing files (e.g., `Aid05Times_04i.csv`) isolating only unsent or newly updated time rows since the prior generation.
 *   **FR-6.2**: **Full CSV Export**: The system **must** export a flat document containing every logged station time entry to act as a master final report.
 *   **FR-6.3**: **DNS/DNF Segmented Exports**: The program **must** isolate and export targeted files specifying only the local station's noted DNS and DNF records.
+*   **FR-6.4**: A successful incremental or full CSV export **must** mark its included timing records as exported. When OpenSplitTime is not authenticated, the timing-record indicator **must** show a gray hollow circle for records not exported to CSV and a green hollow circle for exported records.
 
 ### 3.7 Hardware Integration (RFID)
 *   **FR-7.1**: The system **must** provide controls to initialize and cease an embedded background service handling automated RFID tracking data.
@@ -71,9 +72,10 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
 *   FR-8.3: The system must automatically push newly logged timing records (bib number, split name, in/out sub-split, entered time, pacer flag) to the configured OpenSplitTime event group as raw times.
 *   FR-8.4: Automatic push must be gated on a valid, non-expired authentication token; unauthenticated or expired sessions must block pushes and surface a clear status to the operator rather than fail silently.
 *   FR-8.5: The system must support pausing and resuming the automatic push queue, and allow manual per-record retry for records that failed to push.
-*   FR-8.6: Push status (sent, pending, failed, duplicate) must persist in a dedicated database table so status survives app restarts and is cleared when the underlying timing record is deleted or edited.
+*   FR-8.6: The most recent OpenSplitTime push outcome (success or error) must persist in a dedicated database table so status survives app restarts and is cleared when the underlying timing record is deleted or edited. This status is independent of CSV export state.
 *   FR-8.7: The interface must display a background connectivity monitor (in the application footer) showing distinct states for general internet connectivity and reachability of the OpenSplitTime host, polled on a fixed interval (~15s) using a short-timeout probe distinct from authenticated request timeouts.
 *   FR-8.8: Duplicate raw-time submissions detected by OpenSplitTime must be surfaced to the operator as a distinct status rather than treated as a generic failure.
+*   FR-8.9: While OpenSplitTime is authenticated, its timing-record indicator must take precedence over CSV export state: yellow solid for pending upload, green solid for uploaded, and red solid for upload failure. Signing out must restore the CSV export indicator without changing CSV export state.
 ---
 
 ## 4. Non-Functional Requirements

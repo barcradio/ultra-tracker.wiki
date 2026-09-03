@@ -102,6 +102,17 @@ Before beginning execution, ensure the testing machine fulfills the following cr
   * The system creates sequentially incremented sheets (e.g., `Aid05Times_01i.csv` followed by `Aid05Times_02i.csv`).
   * The second sheet contains *only* the new records created after the first export, drastically shrinking packet payload sizes.
 
+### Test Case 3.3: CSV Export Status Indicators
+* **Objective**: Verify that CSV exports update the timing-record indicator when OpenSplitTime is not signed in.
+* **Steps**:
+  1. Confirm OpenSplitTime is signed out, then create a timing record on the **Stats Page**.
+  2. Confirm the record shows a gray hollow indicator.
+  3. Run **Export Incremental CSV File** and return to the **Stats Page**.
+  4. Create another timing record, then run **Export Full CSV File**.
+* **Expected Result**:
+  * The first record changes to a green hollow indicator after the successful incremental export.
+  * The second record changes to a green hollow indicator after the successful full export.
+
 ---
 
 ## Test Suite 4: Hardware Peripheral Integrations
@@ -115,6 +126,22 @@ Before beginning execution, ensure the testing machine fulfills the following cr
 * **Expected Result**:
   * Mid-race aid station positions keep the Zebra FXR90 control buttons completely locked out or disabled.
   * Start/Finish station assignments unlock access instantly, enabling a seamless connection to the background hardware tracking service.
+
+---
+
+## Test Suite 5: OpenSplitTime Integration
+
+### Test Case 5.1: OpenSplitTime Status And Sign-Out
+* **Objective**: Verify the optional OpenSplitTime workflow and its status precedence over CSV export indicators.
+* **Steps**:
+  1. Load a stations file configured with an OpenSplitTime staging event group, then sign in with a steward account.
+  2. Create a timing record and wait for the upload result.
+  3. Use **Pause Pushes**, create another record, and confirm it remains pending. Use **Resume Pushes** and wait for its upload result.
+  4. Sign out and inspect a record that was uploaded to OpenSplitTime but was not included in a CSV export.
+* **Expected Result**:
+  * While signed in, timing records show yellow while pending, solid green after upload, and solid red if an upload fails.
+  * Pausing prevents automatic uploads; resuming allows pending records to upload.
+  * After sign-out, the uploaded-but-not-exported record shows a gray hollow indicator. CSV-exported records show a green hollow indicator.
 
 
 # UAT Execution Checklist: Ultra-Tracker
@@ -133,8 +160,10 @@ Before beginning execution, ensure the testing machine fulfills the following cr
 | **TS 3.1a**| Resolution Scaling | UI Accessibility | Decreasing window width does not cause header filters to freeze up or visually collide with sort options. | | | | |
 | **TS 3.1b**| Grid Controls | Stats Page Grid | Clicking headers cleanly switches sorting between Ascending/Descending; three-dot icon triggers filtering menus. | | | | |
 | **TS 3.2** | Incremental Splitting | Export Utilities | File names auto-increment (e.g., `_04i.csv` to `_05i.csv`); subsequent exports write *only* newly added/modified row indices. | | | | |
+| **TS 3.3** | CSV Export Indicators | Export Utilities | Incremental and full exports change included records from gray hollow to green hollow indicators. | | | | |
 | **TS 4.1a**| RFID Mid-Race Block | Hardware Boundary | Stations designated as mid-course checkpoints keep Zebra FXR90 peripheral initialization tools strictly disabled. | | | | |
 | **TS 4.1b**| RFID Boundary Unlock| Hardware Integration | Configuring station as **Start Line** or **Finish Line** unlocks RFID initialization buttons instantly. | | | | |
+| **TS 5.1** | OpenSplitTime Status | OpenSplitTime Integration | Signed-in records show pending/uploaded/failed statuses; pause/resume works; sign-out restores CSV export status. | | | | |
 
 
 # Mock Testing Data
