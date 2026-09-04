@@ -15,9 +15,7 @@ Confirm the following:
 - You have the reader certificate serial number or certificate common name used
   for certificate pinning.
 
-Do not put the RFID password in the stations file or another shared event
-configuration file. Connection profiles contain credentials and should be
-handled as sensitive files.
+Connection profiles contain credentials and should be handled as sensitive files.
 
 ## Connection Settings
 
