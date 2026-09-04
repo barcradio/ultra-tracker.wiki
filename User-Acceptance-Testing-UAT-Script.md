@@ -23,7 +23,7 @@ Before beginning execution, ensure the testing machine fulfills the following cr
   1. Open the application. Navigate to the **Settings Page**.
   2. Click **Load Stations File** and select your `stations.json` configuration.
   3. Click **Load Athletes File** and select your master athlete registry CSV.
-  4. Click **Load DNS File** and **Load DNF File** to apply pre-race constraints.
+  4. Click **Load Drops File** to apply known Did Not Start and Drop records.
 * **Expected Result**: 
   * All files import successfully with no console errors.
   * The **Stations Page** accurately populates locations, mileage, and cutoff times.
@@ -35,7 +35,7 @@ Before beginning execution, ensure the testing machine fulfills the following cr
   1. While on the **Settings Page**, locate the **Developer Tools** highlighted in **RED**.
   2. Click **Recreate Database** and confirm the destructive prompt.
   3. Navigate to the **Stats Page** and confirm all grids are completely wiped.
-  4. Return to **Settings**, execute the precise recovery sequence: Load Stations -> Load Athletes -> Load DNS -> Load DNF.
+  4. Return to **Settings**, execute the precise recovery sequence: Load Stations -> Load Athletes -> Load Drops.
   5. Click **Recover Data From CSV File** (marked in **ORANGE**) and select your continuous history ledger.
 * **Expected Result**: 
   * The local database is cleanly purged and structurally rebuilt.
@@ -148,7 +148,7 @@ Before beginning execution, ensure the testing machine fulfills the following cr
 
 | Test ID | Test Case Name | Feature / Component | Verification Criteria (Pass Condition) | Status (P / F) | Tester Initials | Date Checked | Notes / Defects |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **TS 1.1** | Cold Start Ingestion | File Management | Configuration files (`stations.json`, athletes, DNS, DNF) load with no console errors; values populate perfectly. | | | | |
+| **TS 1.1** | Cold Start Ingestion | File Management | Configuration files (`stations.json`, athletes, Drops) load with no console errors; values populate perfectly. | | | | |
 | **TS 1.2** | Hard DB Recovery | Developer Tools | Recreate Database completely purges active tables; CSV Recovery option fully restores the exact session history. | | | | |
 | **TS 2.1a**| Fast-Key Log In | Keyboard Shortcuts | Pressing Numpad Minus (`-`) logs an instant timestamp strictly within the **In** column. | | | | |
 | **TS 2.1b**| Fast-Key Log Out | Keyboard Shortcuts | Pressing Numpad Add (`+`) logs an instant timestamp strictly within the **Out** column. | | | | |
@@ -214,24 +214,16 @@ BibID,FirstName,LastName,City,StartTime
 450,Diana,Prince,Smithfield,06:15:00
 ```
 ------------------------------
-### 3. dns.csv
+### 3. drops.csv
 
-* Purpose: Validates pre-race Did Not Start filtering constraints (TS 1.1).
-* Testing Coverage: Explicitly flags an athlete to verify that the Roster status filters dynamically to DNS.
-
-```bash
-BibID,Timestamp
-450,06:15:00
-```
-------------------------------
-### 4. dnf.csv
-
-* Purpose: Validates upstream progression rules and soft error warning constraints (TS 2.3b).
-* Testing Coverage: Includes a DNF flag for verification against system mileage markers.
+* Purpose: Validates Did Not Start and Drop Reason import behavior (TS 1.1).
+* Testing Coverage: Includes one Did Not Start and one Withdrew record for roster-status and station-precedence checks.
 
 ```bash
-BibID,Timestamp
-215,11:24:12
+eventname-2026,0-start-line,drops-export
+stationId,bibId,dropReason,dropDateTime,note
+0-start-line,450,did-not-start,06:15:00 01 Sep 2026,Unable to start
+5-bridger-trail,215,withdrew,11:24:12 01 Sep 2026,Knee injury
 ```
 ------------------------------
 ### 5. continuous-history-ledger.csv
@@ -240,14 +232,14 @@ BibID,Timestamp
 * Testing Coverage: Contains baseline historical data to check if records are completely restored after a database wipe.
 
 ```bash
-BibID,TimeIn,TimeOut,StatusFlag,Notes
-104,10:15:30,10:22:15,,Feeling strong; clear hydration check
-215,11:10:00,11:24:12,DNF,Withdrew due to knee injury
+index,sent,bibId,timeIn,timeOut,dropReason,dropStation,note
+1,1,104,10:15:30 01 Sep 2026,10:22:15 01 Sep 2026,,,Feeling strong; clear hydration check
+2,1,215,11:10:00 01 Sep 2026,11:24:12 01 Sep 2026,withdrew,5-bridger-trail,Withdrew due to knee injury
 ```
 ------------------------------
 ## 💡 Execution Tips for Testing:
 
-   1. Load these files in order via the Settings Page: stations.json → athletes.csv → dns.csv → dnf.csv.
+  1. Load these files in order via the Settings Page: stations.json → athletes.csv → drops.csv.
    2. To test TS 2.1 shortcuts, use Bib IDs 104, 215, and 318.
    3. To test TS 2.3b (Unknown Bib Warning), type 9999 into the input field.
 

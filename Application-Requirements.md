@@ -20,8 +20,8 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
     *   *Linux*: `$HOME/Documents/ultra-tracker`
     *   *MacOS*: `/Users/username/Documents/ultra-tracker`
 *   **FR-1.2**: The system **must** import JSON files for Station Configuration (e.g., `eventname-YYYY-stations.json`) containing metadata such as station names, locations, mileage, and cutoff times.
-*   **FR-1.3**: The system **must** ingest CSV data files for **Athletes**, **Did Not Start (DNS)** lists, and **Did Not Finish (DNF)** lists provided by race organizers.
-*   **FR-1.4**: The system **must** handle incremental updates of DNF files, ignoring any DNF flags logged at points past the current station's mileage marker.
+*   **FR-1.3**: The system **must** ingest CSV data files for **Athletes** and unified **Drops** lists provided by race organizers. A Drop Reason identifies athletes who did not start, withdrew, timed out, received medical attention, or have an unknown reason.
+*   **FR-1.4**: The system **must** handle incremental updates of Drops files, ignoring drop records logged at points past the current station's mileage marker.
 
 ### 3.2 Time Tracking & Logging (Stats Page)
 *   **FR-2.1**: The system **must** provide a primary input block for **BIB#** entries. It must accept input from standard 10-key numpads and top-row keys.
@@ -37,7 +37,7 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
 *   **FR-2.4**: The UI layout **must** adapt across HD resolutions so filtering items do not overlap column headers under normal system scaling.
 
 ### 3.3 Record Correction & Validation
-*   **FR-3.1**: The UI **must** feature an edit drawer on the far right of any row entry to modify or delete logged athlete times, DNF/DNS statuses, and notes.
+*   **FR-3.1**: The UI **must** feature an edit drawer on the far right of any row entry to modify or delete logged athlete times, Drop Reasons, and notes.
 *   **FR-3.2**: The interface **must** display the athlete's full name alongside a shortcut to their entry in the Roster tab if the BIB# successfully matches an imported file record.
 *   **FR-3.3**: The system **must** throw a warning condition if a record is added for an unknown BIB# not present in the master Athlete file.
 *   **FR-3.4**: Validation constraints **must** strictly block illegal data states:
@@ -57,7 +57,7 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
 ### 3.6 Export Submissions
 *   **FR-6.1**: **Incremental CSV Export**: The tool **must** generate sequential, auto-incrementing files (e.g., `Aid05Times_04i.csv`) isolating only unsent or newly updated time rows since the prior generation.
 *   **FR-6.2**: **Full CSV Export**: The system **must** export a flat document containing every logged station time entry to act as a master final report.
-*   **FR-6.3**: **DNS/DNF Segmented Exports**: The program **must** isolate and export targeted files specifying only the local station's noted DNS and DNF records.
+*   **FR-6.3**: **Drops Export**: The program **must** export a unified Drops file containing records from the current or earlier station, with one Drop Reason per athlete.
 *   **FR-6.4**: A successful incremental or full CSV export **must** mark its included timing records as exported. When OpenSplitTime is not authenticated, the timing-record indicator **must** show a gray hollow circle for records not exported to CSV and a green hollow circle for exported records.
 
 ### 3.7 Hardware Integration (RFID)
@@ -103,9 +103,8 @@ Ultra-Tracker is a cross-platform desktop application designed to track athletes
     1.  Execute full Database Recreation.
     2.  Load baseline Stations schema.
     3.  Import Master Athletes registry.
-    4.  Apply DNS registry constraints.
-    5.  Apply latest tactical DNF records.
-    6.  Re-import historical session records using the CSV Recovery parser.
+    4.  Apply the current Drops file.
+    5.  Re-import historical session records using the CSV Recovery parser.
 
 ---
 
@@ -158,13 +157,17 @@ Contains metadata for every athlete registered to run the event.
     4.  `City` (String)
     5.  `StartTime` (String, ISO 8601 or HH:MM Format)
 
-#### 7.1.3 Master DNS & DNF Schemas
-Pre-populated state sheets containing historical registry blocks managed by race organizers.
+#### 7.1.3 Drops File Schema
+Pre-populated status sheets containing drop records managed by race organizers.
 *   **Format**: Comma-Separated Values (CSV)
-*   **Header Row Requirement**: Mandatory
+*   **Title Row**: `{eventName},{stationIdentifier},drops-export`
+*   **Header Row**: `stationId,bibId,dropReason,dropDateTime,note`
 *   **Fields**:
-    1.  `BibID` (Integer, Foreign Key to Athlete Table)
-    2.  `Timestamp` (String, HH:MM:SS)
+    1.  `stationId` (String, start-line or drop station identifier)
+    2.  `bibId` (Integer, Foreign Key to Athlete Table)
+    3.  `dropReason` (Enum: `did-not-start`, `withdrew`, `timeout`, `medical`, or `unknown`)
+    4.  `dropDateTime` (String, `HH:MM:SS DD Mon YYYY`)
+    5.  `note` (String, commas replaced with semicolons)
 
 ---
 
@@ -182,7 +185,7 @@ This output targets low-bandwidth physical radio packet operations by only writi
 | 1 | BibID | Integer | Must match master list format. |
 | 2 | TimeIn | String | Format: HH:MM:SS (24hr clock). Mandatory field. |
 | 3 | TimeOut | String | Format: HH:MM:SS (24hr clock). |
-| 4 | StatusFlag | String / Enum | Allowed: DNS, DNF, or Empty string. |
+| 4 | DropReason | String / Enum | Allowed: `did-not-start`, `withdrew`, `timeout`, `medical`, `unknown`, or empty. |
 | 5 | Notes | String | Length <= 250 characters. No commas permitted. |
 
 
@@ -234,10 +237,10 @@ These assertions detect race anomalies but permit database storage so field pers
     *   *Trigger*: A user enters a `BibID` integer that does not map to any athlete row inside the imported master registry.
     *   *System Behavior*: Allows the entry but attaches an active flag to the data row.
     *   *UI Feedback*: Displays an orange highlight box on the entry line. The Athlete Name cell explicitly renders: `"WARNING: Unknown Athlete"`. The interface restricts deep row updates inside the Edit pane until resolved to a known ID.
-*   **Warning-2: Upstream Progression Check (DNF Validation)**
-    *   *Trigger*: An operator loads a new `DNF.csv` payload containing a DNF flag for an athlete whose mileage tracking shows they already cleared a milestone past the current aid station.
+*   **Warning-2: Upstream Progression Check (Drop Validation)**
+    *   *Trigger*: An operator loads a new Drops payload containing a drop record for an athlete whose station identifier is past the current aid station.
     *   *System Behavior*: The database ingests the record but strips out or suppresses the status changes locally.
-    *   *Log Output*: Drops a message sequence to the *Normal System Log*: `"[WARN] DNF index ignored for Bib [ID]. Athlete logged past current milestone."`
+    *   *Log Output*: Logs the ignored record with its Bib ID and station identifier for operator diagnosis.
 
 ### 8.3 File Ingestion Error Handling Matrix
 
