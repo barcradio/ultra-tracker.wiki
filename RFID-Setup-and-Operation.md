@@ -35,7 +35,7 @@ The **Load Connection Profile** button can populate these values from a JSON
 profile. Review the values before authenticating and keep the profile secure.
 
 Example JSON file
-'''JSON
+```JSON
 {
   "type": "zebra-fxr90",
   "restApiUrl": "fxr90c94e1c",
@@ -43,7 +43,7 @@ Example JSON file
   "userName": "admin",
   "password": "password!"
 }
-'''
+```
 
 ## Authenticate
 
