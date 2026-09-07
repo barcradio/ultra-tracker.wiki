@@ -7,5 +7,3 @@ An app for tracking athletes during ultra marathons (Windows, Linux, MacOS)
 An Electron application with React and TypeScript.
 
 _Use navigation on right sidebar._
-
-- [RFID Setup and Operation](RFID-Setup-and-Operation)
