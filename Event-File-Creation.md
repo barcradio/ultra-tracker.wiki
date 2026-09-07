@@ -19,7 +19,7 @@ is missing, the import fails with a clear error and no event database is created
 
 ## `stations.json`
 
-See the [Stations File Setup wiki](https://github.com/barcradio/ultra-tracker/wiki/Stations-File-Setup)
+See [Stations File Setup](https://github.com/barcradio/ultra-tracker/wiki/Stations-File-Setup)
 for the complete `stations.json` schema. The event database slug is derived from `event.name`,
 so it must be present.
 
