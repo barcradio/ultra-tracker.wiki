@@ -25,6 +25,44 @@ pnpm dev
 
 ---
 
+## WSL / Ubuntu 22.04 Development
+
+Ultra-Tracker can be developed and run under WSL2 with Ubuntu 22.04.
+
+### Prerequisites
+
+Use the WSL/Linux filesystem for the project (for example `~/ultra-tracker`), rather than `/mnt/c/...`.
+
+Install Node.js 22 using [nvm](https://github.com/nvm-sh/nvm):
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+source ~/.bashrc
+
+nvm install 22
+nvm use 22
+nvm alias default 22
+```
+
+The project uses pnpm:
+
+```bash
+corepack enable
+corepack prepare pnpm@12.3.4 --activate
+```
+
+Install the Ubuntu libraries required by Electron:
+
+```bash
+sudo apt update
+sudo apt install -y \
+  libnspr4 \
+  libnss3 \
+  libasound2
+```
+
+---
+
 ### 💧 Annual Environment Hydration (2026)
 
 If you are returning to the project after a long break, use this condensed sequence to securely bypass package supply-chain risks and align native modules.
