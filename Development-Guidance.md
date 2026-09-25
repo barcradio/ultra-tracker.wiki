@@ -6,7 +6,7 @@ Run these commands sequentially from your terminal to configure your local envir
 
 ```bash
 # 1. Install package managers & core tools (Windows PowerShell)
-winget search --id Microsoft.PowerShell --exact
+winget install --id Microsoft.PowerShell --source winget
 iwr https://pnpm.io -useb | iex
 Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
 
